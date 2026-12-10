@@ -23,3 +23,27 @@ const observer = new IntersectionObserver(
 );
 
 revealItems.forEach((item) => observer.observe(item));
+
+const certificateTrack = document.getElementById("certificateTrack");
+const previousCertificateButton = document.querySelector("[data-certificate-previous]");
+const nextCertificateButton = document.querySelector("[data-certificate-next]");
+
+const updateCertificateControls = () => {
+  const maxScroll = certificateTrack.scrollWidth - certificateTrack.clientWidth;
+  previousCertificateButton.disabled = certificateTrack.scrollLeft <= 1;
+  nextCertificateButton.disabled = certificateTrack.scrollLeft >= maxScroll - 1;
+};
+
+previousCertificateButton.addEventListener("click", () => {
+  const card = certificateTrack.querySelector("article");
+  certificateTrack.scrollBy({ left: -card.getBoundingClientRect().width, behavior: "smooth" });
+});
+
+nextCertificateButton.addEventListener("click", () => {
+  const card = certificateTrack.querySelector("article");
+  certificateTrack.scrollBy({ left: card.getBoundingClientRect().width, behavior: "smooth" });
+});
+
+certificateTrack.addEventListener("scroll", updateCertificateControls, { passive: true });
+window.addEventListener("resize", updateCertificateControls);
+updateCertificateControls();

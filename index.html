@@ -211,11 +211,17 @@
     </section>
 
     <section class="certificates section-rule" id="certificates">
-      <div class="section-heading">
-        <p class="section-number">05</p>
-        <h2>Certificates</h2>
+      <div class="section-heading certificate-heading">
+        <div>
+          <p class="section-number">05</p>
+          <h2>Certificates</h2>
+        </div>
+        <div class="certificate-controls" aria-label="Certificate navigation">
+          <button type="button" data-certificate-previous aria-label="Previous certificates" aria-controls="certificateTrack">←</button>
+          <button type="button" data-certificate-next aria-label="Next certificates" aria-controls="certificateTrack">→</button>
+        </div>
       </div>
-      <div class="certificate-grid">
+      <div class="certificate-grid" id="certificateTrack" tabindex="0" aria-label="Certificates">
         <article><span>01</span><h3>IBM SkillBuild</h3><p>AI Fundamentals: Language and Vision in AI</p></article>
         <article><span>02</span><h3>LinkedIn Learning and Microsoft</h3><p>Career Essentials in Generative AI</p></article>
         <article><span>03</span><h3>Internshala</h3><p>Full Stack Development Course</p></article>
